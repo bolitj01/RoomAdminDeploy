@@ -1,6 +1,6 @@
-# NodeJS 20 Dockerfile for serving the Express app in /api 
+# NodeJS 26 Dockerfile for serving the Express app in /api 
 # that serves the React app build in dist/ folder
-FROM node:20
+FROM node:26
 
 WORKDIR /app
 COPY package.json /app
