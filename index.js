@@ -28,13 +28,12 @@ const remoteurl =
   "mongodb+srv://chester_the_tester:pfwcs537@pfw-cs.ctovaum.mongodb.net/?retryWrites=true&w=majority&appName=pfw-cs";
 await mongoose.connect(remoteurl);
 
-const port = 8080;
+const port = process.env.PORT || 8080;
 
 // Get __dirname in es6 modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const buildFolder = path.join(__dirname, "../dist");
-console.log('buildFolder: ', buildFolder);
+const buildFolder = path.join(__dirname, "dist");
 
 app.use(express.static(buildFolder));
 
