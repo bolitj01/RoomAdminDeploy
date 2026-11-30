@@ -33,17 +33,17 @@ const port = 8080;
 // Get __dirname in es6 modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const buildFolder = "../dist";
-console.log('__dirname: ', __dirname);
+const buildFolder = path.join(__dirname, "../dist");
+console.log('buildFolder: ', buildFolder);
 
-app.use(express.static(path.join(__dirname, buildFolder)));
+app.use(express.static(buildFolder));
 
 app.use(express.json());
 
 // Serve index.html from React build folder
 app.get('/', (req, res) => {
   console.log("Home Page");
-  res.sendFile(path.join(__dirname, buildFolder, 'index.html'));
+  res.sendFile(path.join(buildFolder, 'index.html'));
 });
 
 app.post("/create-rooms", async (req, res) => {
